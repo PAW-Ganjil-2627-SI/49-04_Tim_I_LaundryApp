@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,23 +11,37 @@
 </head>
 <body>
 
-    <!-- Header -->
     <header>
-        <h1>Sistem Operasional Laundry</h1>
-        <p>Mesin & Peralatan</p>
+        <div class="header-wrapper">
+            <div>
+                <h1>Sistem Operasional Laundry</h1>
+                <p>Mesin & Peralatan</p>
+            </div>
+
+            <!-- Dropdown Pengguna -->
+            <div class="user-dropdown">
+                <button type="button" onclick="toggleDropdown()">
+                    {{ ucfirst(auth()->user()->role) }} ▼
+                </button>
+
+                <div id="dropdownMenu">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <!-- Konten utama -->
     <main>
 
-        <!-- Pesan sukses -->
         @if (session('success'))
             <div class="alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Pesan validasi -->
         @if ($errors->any())
             <div class="error-list">
                 <strong>Terjadi kesalahan:</strong>
@@ -38,18 +53,17 @@
             </div>
         @endif
 
-        <!-- Card tabel -->
         <div class="card">
 
             <h2>Daftar Mesin & Peralatan</h2>
 
-            <!-- Tombol tambah -->
-            <a href="{{ route('mesin.create') }}"
-               class="btn btn-primary btn-tambah">
-                + Tambah Mesin
-            </a>
+            @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+                <a href="{{ route('mesin.create') }}"
+                   class="btn btn-primary btn-tambah">
+                    + Tambah Mesin
+                </a>
+            @endif
 
-            <!-- Tabel mesin -->
             <div class="table-container">
                 <table>
                     <thead>
@@ -73,7 +87,6 @@
                                 <td>{{ $item->merek }}</td>
                                 <td>{{ $item->kapasitas }}</td>
 
-                                <!-- Status mesin -->
                                 <td>
                                     @if ($item->status == 'Operasional')
                                         <span class="status operasional">
@@ -90,31 +103,36 @@
                                     @endif
                                 </td>
 
-                                <!-- Tombol aksi -->
                                 <td class="aksi">
 
-                                    <!-- Edit -->
-                                    <a href="{{ route('mesin.edit', $item->id) }}"
-                                       class="btn btn-warning">
-                                        Edit
-                                    </a>
+                                    @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+                                        <a href="{{ route('mesin.edit', $item->id) }}"
+                                           class="btn btn-warning">
+                                            Edit
+                                        </a>
+                                    @endif
 
-                                    <!-- Hapus -->
-                                    <form
-                                        action="{{ route('mesin.destroy', $item->id) }}"
-                                        method="POST"
-                                        class="form-hapus">
+                                    @if (auth()->user()->role == 'admin')
+                                        <form
+                                            action="{{ route('mesin.destroy', $item->id) }}"
+                                            method="POST"
+                                            class="form-hapus">
 
-                                        @csrf
-                                        @method('DELETE')
+                                            @csrf
+                                            @method('DELETE')
 
-                                        <button
-                                            type="button"
-                                            class="btn btn-danger"
-                                            onclick="bukaPopupHapus(this)">
-                                            Hapus
-                                        </button>
-                                    </form>
+                                            <button
+                                                type="button"
+                                                class="btn btn-danger"
+                                                onclick="bukaPopupHapus(this)">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    @endif
+
+                                    @if (auth()->user()->role == 'pemilik')
+                                        -
+                                    @endif
 
                                 </td>
                             </tr>
@@ -132,12 +150,10 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer>
         Sistem Operasional Laundry
     </footer>
 
-    <!-- Popup konfirmasi hapus -->
     <div id="popupHapus" class="popup-overlay">
         <div class="popup-box">
 
@@ -172,8 +188,15 @@
         </div>
     </div>
 
-    <!-- JavaScript popup -->
     <script>
+        // Dropdown pengguna
+        function toggleDropdown() {
+            document
+                .getElementById('dropdownMenu')
+                .classList.toggle('aktif');
+        }
+
+        // Popup hapus mesin
         let formYangAkanDihapus = null;
 
         function bukaPopupHapus(button) {

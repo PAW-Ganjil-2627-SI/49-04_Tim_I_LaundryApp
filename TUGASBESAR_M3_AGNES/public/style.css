@@ -1,3 +1,4 @@
+
 /* =========================
    PENGATURAN UMUM
 ========================= */
@@ -375,4 +376,70 @@ footer {
     .popup-box {
         padding: 25px 18px;
     }
+}
+
+/* =========================
+   DROPDOWN PENGGUNA
+========================= */
+header {
+    position: relative;
+}
+
+.header-wrapper {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.user-dropdown > button {
+    cursor: pointer;
+    background-color: transparent;
+    color: white;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.user-dropdown > button:hover {
+    background-color: #1f2d3a;
+}
+
+#dropdownMenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 120px;
+    margin-top: 5px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+#dropdownMenu.aktif {
+    display: block;
+}
+
+#dropdownMenu form {
+    margin: 0;
+}
+
+#dropdownMenu form button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 0;
+    background-color: white;
+    color: #333;
+    text-align: left;
+}
+
+#dropdownMenu form button:hover {
+    background-color: #f2f4f7;
 }
