@@ -1,17 +1,80 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+        <h1>Selamat Datang, {{ Auth::user()->name }}! 👋</h1>
+
+        <p>
+            Selamat datang di Sistem Operasional Laundry.
+            Kelola seluruh aktivitas operasional laundry melalui
+            satu aplikasi yang terintegrasi.
+        </p>
     </div>
+
+    <!-- JUDUL -->
+    <h2 class="section-title">
+        Manajemen Laundry
+    </h2>
+
+    <!-- KARTU MODUL -->
+    <div class="stats-grid">
+
+        <div class="module-card">
+            <div class="module-icon icon-blue">💰</div>
+
+            <h3>Layanan & Tarif</h3>
+
+            <p>
+                Mengelola paket layanan, jenis laundry,
+                dan harga setiap layanan.
+            </p>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-green">🧺</div>
+
+            <h3>Mesin & Peralatan</h3>
+
+            <p>
+                Mengelola data mesin, kapasitas,
+                merek, dan status operasional.
+            </p>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-purple">👥</div>
+
+            <h3>Data Pelanggan</h3>
+
+            <p>
+                Mengelola informasi pelanggan,
+                kontak, dan catatan khusus.
+            </p>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-orange">🧴</div>
+
+            <h3>Bahan Pembersih</h3>
+
+            <p>
+                Mengelola persediaan deterjen,
+                pewangi, dan bahan pembersih.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- INFORMASI -->
+    <div class="info-panel">
+        <h2>Informasi Sistem</h2>
+
+        <p>
+            Sistem Operasional Laundry merupakan aplikasi
+            untuk membantu pengelolaan layanan dan tarif,
+            mesin dan peralatan, data pelanggan, serta
+            persediaan bahan pembersih secara terintegrasi.
+        </p>
+    </div>
+
 </x-app-layout>

@@ -1,159 +1,155 @@
+<x-app-layout>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- HEADER HALAMAN -->
+    <div class="welcome-banner">
+        <h1>Mesin & Peralatan 🧺</h1>
+        <p>
+            Kelola data mesin, kapasitas, merek, dan status
+            operasional laundry.
+        </p>
+    </div>
 
-    <title>Sistem Operasional Laundry</title>
-
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
-
-    <header>
-        <div class="header-wrapper">
-            <div>
-                <h1>Sistem Operasional Laundry</h1>
-                <p>Mesin & Peralatan</p>
-            </div>
-
-            <!-- Dropdown Pengguna -->
-            <div class="user-dropdown">
-                <button type="button" onclick="toggleDropdown()">
-                    {{ ucfirst(auth()->user()->role) }} ▼
-                </button>
-
-                <div id="dropdownMenu">
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit">Logout</button>
-                    </form>
-                </div>
-            </div>
+    <!-- PESAN BERHASIL -->
+    @if (session('success'))
+        <div class="info-panel" style="margin-bottom: 20px; border-left: 5px solid #22B8A7;">
+            {{ session('success') }}
         </div>
-    </header>
+    @endif
 
-    <main>
+    <!-- PESAN VALIDASI -->
+    @if ($errors->any())
+        <div class="info-panel" style="margin-bottom: 20px;">
+            <strong>Terjadi kesalahan:</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        @if (session('success'))
-            <div class="alert-success">
-                {{ session('success') }}
+    <!-- DAFTAR MESIN -->
+    <div class="info-panel">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 24px;">
+
+            <div>
+                <h2 style="margin-bottom: 5px;">
+                    Daftar Mesin & Peralatan
+                </h2>
+
+                <p style="color: #8290A3; font-size: 13px;">
+                    Berikut merupakan data mesin dan peralatan laundry.
+                </p>
             </div>
-        @endif
-
-        @if ($errors->any())
-            <div class="error-list">
-                <strong>Terjadi kesalahan:</strong>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <div class="card">
-
-            <h2>Daftar Mesin & Peralatan</h2>
 
             @if (in_array(auth()->user()->role, ['admin', 'petugas']))
                 <a href="{{ route('mesin.create') }}"
-                   class="btn btn-primary btn-tambah">
+                   class="btn-primary"
+                   style="text-decoration: none;">
                     + Tambah Mesin
                 </a>
             @endif
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Mesin</th>
-                            <th>Jenis</th>
-                            <th>Merek</th>
-                            <th>Kapasitas (kg)</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @forelse ($mesin as $item)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $item->nama }}</td>
-                                <td>{{ $item->jenis }}</td>
-                                <td>{{ $item->merek }}</td>
-                                <td>{{ $item->kapasitas }}</td>
-
-                                <td>
-                                    @if ($item->status == 'Operasional')
-                                        <span class="status operasional">
-                                            {{ $item->status }}
-                                        </span>
-                                    @elseif ($item->status == 'Perawatan')
-                                        <span class="status perawatan">
-                                            {{ $item->status }}
-                                        </span>
-                                    @else
-                                        <span class="status rusak">
-                                            {{ $item->status }}
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <td class="aksi">
-
-                                    @if (in_array(auth()->user()->role, ['admin', 'petugas']))
-                                        <a href="{{ route('mesin.edit', $item->id) }}"
-                                           class="btn btn-warning">
-                                            Edit
-                                        </a>
-                                    @endif
-
-                                    @if (auth()->user()->role == 'admin')
-                                        <form
-                                            action="{{ route('mesin.destroy', $item->id) }}"
-                                            method="POST"
-                                            class="form-hapus">
-
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="button"
-                                                class="btn btn-danger"
-                                                onclick="bukaPopupHapus(this)">
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    @endif
-
-                                    @if (auth()->user()->role == 'pemilik')
-                                        -
-                                    @endif
-
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7">
-                                    Belum ada data mesin.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
         </div>
-    </main>
 
-    <footer>
-        Sistem Operasional Laundry
-    </footer>
+        <!-- TABEL -->
+        <div class="table-container">
+            <table>
 
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Mesin</th>
+                        <th>Jenis</th>
+                        <th>Merek</th>
+                        <th>Kapasitas (kg)</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse ($mesin as $item)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+
+                            <td>{{ $item->nama }}</td>
+
+                            <td>{{ $item->jenis }}</td>
+
+                            <td>{{ $item->merek }}</td>
+
+                            <td>{{ $item->kapasitas }}</td>
+
+                            <!-- STATUS -->
+                            <td>
+                                @if ($item->status == 'Operasional')
+                                    <span class="status operasional">
+                                        {{ $item->status }}
+                                    </span>
+                                @elseif ($item->status == 'Perawatan')
+                                    <span class="status perawatan">
+                                        {{ $item->status }}
+                                    </span>
+                                @else
+                                    <span class="status rusak">
+                                        {{ $item->status }}
+                                    </span>
+                                @endif
+                            </td>
+
+                            <!-- AKSI -->
+                            <td class="aksi">
+
+                                @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+                                    <a href="{{ route('mesin.edit', $item->id) }}"
+                                       class="btn btn-warning">
+                                        Edit
+                                    </a>
+                                @endif
+
+                                @if (auth()->user()->role == 'admin')
+                                    <form
+                                        action="{{ route('mesin.destroy', $item->id) }}"
+                                        method="POST"
+                                        class="form-hapus">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-danger"
+                                            onclick="bukaPopupHapus(this)">
+                                            Hapus
+                                        </button>
+
+                                    </form>
+                                @endif
+
+                                @if (auth()->user()->role == 'pemilik')
+                                    -
+                                @endif
+
+                            </td>
+                        </tr>
+
+                    @empty
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 25px;">
+                                Belum ada data mesin.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- POPUP KONFIRMASI HAPUS -->
     <div id="popupHapus" class="popup-overlay">
         <div class="popup-box">
 
@@ -170,9 +166,10 @@
             </p>
 
             <div class="popup-actions">
+
                 <button
                     type="button"
-                    class="btn btn-secondary"
+                    class="btn-secondary"
                     onclick="tutupPopupHapus()">
                     Batal
                 </button>
@@ -183,20 +180,14 @@
                     onclick="konfirmasiHapus()">
                     Ya, Hapus
                 </button>
+
             </div>
 
         </div>
     </div>
 
+    <!-- JAVASCRIPT POPUP -->
     <script>
-        // Dropdown pengguna
-        function toggleDropdown() {
-            document
-                .getElementById('dropdownMenu')
-                .classList.toggle('aktif');
-        }
-
-        // Popup hapus mesin
         let formYangAkanDihapus = null;
 
         function bukaPopupHapus(button) {
@@ -222,5 +213,4 @@
         }
     </script>
 
-</body>
-</html>
+</x-app-layout>

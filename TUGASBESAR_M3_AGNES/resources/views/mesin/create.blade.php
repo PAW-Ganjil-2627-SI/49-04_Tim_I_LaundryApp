@@ -1,126 +1,141 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-app-layout>
 
-    <title>Tambah Data Mesin - Sistem Operasional Laundry</title>
+    <!-- HEADER HALAMAN -->
+    <div class="welcome-banner">
+        <h1>Tambah Data Mesin 🧺</h1>
+        <p>
+            Masukkan informasi mesin dan peralatan laundry
+            untuk menambahkan data baru.
+        </p>
+    </div>
 
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
+    <!-- FORM TAMBAH MESIN -->
+    <div class="info-panel">
 
-    <!-- Header -->
-    <header>
-        <h1>Sistem Operasional Laundry</h1>
-        <p>Mesin &amp; Peralatan</p>
-    </header>
+        <h2 style="margin-bottom: 8px;">
+            Form Tambah Mesin
+        </h2>
 
-    <!-- Konten Utama -->
-    <main>
-        <div class="card">
+        <p style="color: #8290A3; font-size: 13px; margin-bottom: 24px;">
+            Lengkapi seluruh informasi mesin di bawah ini.
+        </p>
 
-            <h2>Tambah Data Mesin</h2>
-            <p>Masukkan informasi mesin dan peralatan laundry.</p>
+        <!-- PESAN VALIDASI -->
+        @if ($errors->any())
+            <div class="error-list" style="margin-bottom: 20px;">
+                <strong>Terjadi kesalahan:</strong>
 
-            <!-- Pesan Validasi -->
-            @if ($errors->any())
-                <div class="error-list">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-            <!-- Form Tambah Mesin -->
-            <form action="{{ route('mesin.store') }}" method="POST">
-                @csrf
+        <!-- FORM -->
+        <form action="{{ route('mesin.store') }}" method="POST">
+            @csrf
 
-                <div class="form-group">
-                    <label for="nama">Nama Mesin</label>
-                    <input
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        value="{{ old('nama') }}"
-                        placeholder="Contoh: Mesin Cuci 1"
-                        required
-                    >
-                </div>
+            <!-- NAMA MESIN -->
+            <div class="form-group">
+                <label for="nama">Nama Mesin</label>
 
-                <div class="form-group">
-                    <label for="jenis">Jenis Mesin</label>
-                    <select id="jenis" name="jenis" required>
-                        <option value="">-- Pilih Jenis Mesin --</option>
-                        <option value="Mesin Cuci" {{ old('jenis') == 'Mesin Cuci' ? 'selected' : '' }}>
-                            Mesin Cuci
-                        </option>
-                        <option value="Mesin Pengering" {{ old('jenis') == 'Mesin Pengering' ? 'selected' : '' }}>
-                            Mesin Pengering
-                        </option>
-                    </select>
-                </div>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    class="form-input"
+                    value="{{ old('nama') }}"
+                    placeholder="Contoh: Mesin Cuci 1"
+                    required
+                >
+            </div>
 
-                <div class="form-group">
-                    <label for="merek">Merek</label>
-                    <input
-                        type="text"
-                        id="merek"
-                        name="merek"
-                        value="{{ old('merek') }}"
-                        placeholder="Contoh: LG"
-                        required
-                    >
-                </div>
+            <!-- JENIS MESIN -->
+            <div class="form-group">
+                <label for="jenis">Jenis Mesin</label>
 
-                <div class="form-group">
-                    <label for="kapasitas">Kapasitas (kg)</label>
-                    <input
-                        type="number"
-                        id="kapasitas"
-                        name="kapasitas"
-                        value="{{ old('kapasitas') }}"
-                        min="1"
-                        placeholder="Contoh: 10"
-                        required
-                    >
-                </div>
+                <select id="jenis" name="jenis" class="form-input" required>
+                    <option value="">-- Pilih Jenis Mesin --</option>
 
-                <div class="form-group">
-                    <label for="status">Status</label>
-                    <select id="status" name="status" required>
-                        <option value="">-- Pilih Status --</option>
-                        <option value="Operasional" {{ old('status') == 'Operasional' ? 'selected' : '' }}>
-                            Operasional
-                        </option>
-                        <option value="Perawatan" {{ old('status') == 'Perawatan' ? 'selected' : '' }}>
-                            Perawatan
-                        </option>
-                        <option value="Rusak" {{ old('status') == 'Rusak' ? 'selected' : '' }}>
-                            Rusak
-                        </option>
-                    </select>
-                </div>
+                    <option value="Mesin Cuci" {{ old('jenis') == 'Mesin Cuci' ? 'selected' : '' }}>
+                        Mesin Cuci
+                    </option>
 
-                <!-- Tombol -->
-                <button type="submit" class="btn btn-primary">
+                    <option value="Mesin Pengering" {{ old('jenis') == 'Mesin Pengering' ? 'selected' : '' }}>
+                        Mesin Pengering
+                    </option>
+                </select>
+            </div>
+
+            <!-- MEREK -->
+            <div class="form-group">
+                <label for="merek">Merek</label>
+
+                <input
+                    type="text"
+                    id="merek"
+                    name="merek"
+                    class="form-input"
+                    value="{{ old('merek') }}"
+                    placeholder="Contoh: LG"
+                    required
+                >
+            </div>
+
+            <!-- KAPASITAS -->
+            <div class="form-group">
+                <label for="kapasitas">Kapasitas (kg)</label>
+
+                <input
+                    type="number"
+                    id="kapasitas"
+                    name="kapasitas"
+                    class="form-input"
+                    value="{{ old('kapasitas') }}"
+                    min="1"
+                    placeholder="Contoh: 10"
+                    required
+                >
+            </div>
+
+            <!-- STATUS -->
+            <div class="form-group">
+                <label for="status">Status</label>
+
+                <select id="status" name="status" class="form-input" required>
+                    <option value="">-- Pilih Status --</option>
+
+                    <option value="Operasional" {{ old('status') == 'Operasional' ? 'selected' : '' }}>
+                        Operasional
+                    </option>
+
+                    <option value="Perawatan" {{ old('status') == 'Perawatan' ? 'selected' : '' }}>
+                        Perawatan
+                    </option>
+
+                    <option value="Rusak" {{ old('status') == 'Rusak' ? 'selected' : '' }}>
+                        Rusak
+                    </option>
+                </select>
+            </div>
+
+            <!-- TOMBOL -->
+            <div style="display: flex; gap: 10px; margin-top: 24px;">
+
+                <button type="submit" class="btn-primary">
                     Simpan Data
                 </button>
 
-                <a href="{{ route('mesin.index') }}" class="btn btn-secondary">
+                <a href="{{ route('mesin.index') }}" class="btn-secondary" style="text-decoration: none;">
                     Batal
                 </a>
-            </form>
 
-        </div>
-    </main>
+            </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>Sistem Operasional Laundry</p>
-    </footer>
+        </form>
 
-</body>
-</html>
+    </div>
+
+</x-app-layout>
