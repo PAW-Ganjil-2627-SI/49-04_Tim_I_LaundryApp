@@ -19,6 +19,7 @@
     <!-- KARTU MODUL -->
     <div class="stats-grid">
 
+        <!-- LAYANAN & TARIF -->
         <div class="module-card">
             <div class="module-icon icon-blue">💰</div>
 
@@ -30,7 +31,8 @@
             </p>
         </div>
 
-        <div class="module-card">
+        <!-- MESIN & PERALATAN -->
+        <a href="{{ route('mesin.index') }}" class="module-card module-link">
             <div class="module-icon icon-green">🧺</div>
 
             <h3>Mesin & Peralatan</h3>
@@ -39,8 +41,9 @@
                 Mengelola data mesin, kapasitas,
                 merek, dan status operasional.
             </p>
-        </div>
+        </a>
 
+        <!-- DATA PELANGGAN -->
         <div class="module-card">
             <div class="module-icon icon-purple">👥</div>
 
@@ -52,6 +55,7 @@
             </p>
         </div>
 
+        <!-- BAHAN PEMBERSIH -->
         <div class="module-card">
             <div class="module-icon icon-orange">🧴</div>
 

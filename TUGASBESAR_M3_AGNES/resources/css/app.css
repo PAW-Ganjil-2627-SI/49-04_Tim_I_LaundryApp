@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* WARNA UTAMA */
+/* =========================
+   WARNA UTAMA
+========================= */
 
 :root {
     --navy: #263B59;
@@ -27,7 +29,9 @@ body {
     color: var(--text);
 }
 
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
 .topbar {
     min-height: 72px;
@@ -88,7 +92,9 @@ body {
     background: #4B91E0;
 }
 
-/* LAYOUT */
+/* =========================
+   LAYOUT
+========================= */
 
 .app-body {
     display: flex;
@@ -146,7 +152,9 @@ body {
     padding: 34px;
 }
 
-/* DASHBOARD */
+/* =========================
+   DASHBOARD
+========================= */
 
 .welcome-banner {
     background: linear-gradient(115deg, #263B59, #3478C9 70%, #22B8A7);
@@ -177,13 +185,28 @@ body {
     margin-bottom: 18px;
 }
 
-/* KARTU MANAJEMEN LAUNDRY */
+/* =========================
+   KARTU MANAJEMEN LAUNDRY
+========================= */
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 28px;
+}
+
+/* LINK KARTU MODUL */
+
+.module-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.module-link .module-card {
+    height: 100%;
+    cursor: pointer;
 }
 
 .module-card {
@@ -256,7 +279,9 @@ body {
     margin: 0;
 }
 
-/* INFORMASI */
+/* =========================
+   INFORMASI
+========================= */
 
 .info-panel {
     background: white;
@@ -279,7 +304,9 @@ body {
     margin: 0;
 }
 
-/* TOMBOL DAN FORM */
+/* =========================
+   TOMBOL DAN FORM
+========================= */
 
 .btn-primary {
     display: inline-block;
@@ -329,7 +356,9 @@ body {
     box-shadow: 0 0 0 3px rgba(52, 120, 201, 0.12);
 }
 
-/* TABEL DAFTAR MESIN */
+/* =========================
+   TABEL DAFTAR MESIN
+========================= */
 
 .table-header {
     background: var(--navy);
@@ -375,14 +404,17 @@ tbody tr:last-child td {
     border-bottom: none;
 }
 
-/* Kolom kapasitas rata tengah */
+/* KOLOM KAPASITAS */
+
 table th:nth-child(5),
 table td:nth-child(5) {
     text-align: center !important;
     vertical-align: middle !important;
 }
 
-/* STATUS MESIN */
+/* =========================
+   STATUS MESIN
+========================= */
 
 .status {
     display: inline-block;
@@ -408,7 +440,9 @@ table td:nth-child(5) {
     color: #C53030;
 }
 
-/* TOMBOL AKSI */
+/* =========================
+   TOMBOL AKSI
+========================= */
 
 .aksi {
     display: flex;
@@ -453,7 +487,9 @@ table td:nth-child(5) {
     background: #FBCACA;
 }
 
-/* PESAN ERROR */
+/* =========================
+   PESAN ERROR
+========================= */
 
 .error-list {
     padding: 15px 18px;
@@ -467,7 +503,9 @@ table td:nth-child(5) {
     margin: 8px 0 0 20px;
 }
 
-/* POPUP KONFIRMASI HAPUS */
+/* =========================
+   POPUP KONFIRMASI HAPUS
+========================= */
 
 .popup-overlay {
     display: none;
@@ -558,7 +596,9 @@ table td:nth-child(5) {
     background: #DDE3EA;
 }
 
-/* ANIMASI POPUP */
+/* =========================
+   ANIMASI POPUP
+========================= */
 
 @keyframes popupMasuk {
     from {
@@ -572,7 +612,9 @@ table td:nth-child(5) {
     }
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 1000px) {
     .stats-grid {
