@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    <!-- Tab Layanan (Desktop) -->
+                    <x-nav-link :href="route('layanan.index')" :active="request()->routeIs('layanan.*')">
+                        {{ __('Layanan') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -69,6 +74,11 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+
+            <!-- Tab Layanan (Mobile) -->
+            <x-responsive-nav-link :href="route('layanan.index')" :active="request()->routeIs('layanan.*')">
+                {{ __('Layanan') }}
             </x-responsive-nav-link>
         </div>
 

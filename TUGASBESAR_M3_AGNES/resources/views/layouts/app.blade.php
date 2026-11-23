@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/laundry_layanan.css') }}">
 </head>
 
 <body>
@@ -60,13 +61,44 @@
                     <span class="sidebar-icon">🏠</span>
                     Dashboard
                 </a>
+
+                @can('mesin.lihat')
+                <a href="{{ route('mesin.index') }}"
+                   class="sidebar-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">🧺</span>
+                    Mesin & Peralatan
+                </a>
+                @endcan
+
+                @can('layanan.lihat')
+                <a href="{{ route('layanan.index') }}"
+                   class="sidebar-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">💰</span>
+                    Layanan & Tarif
+                </a>
+                @endcan
+
+                @can('pesanan.lihat')
+                <a href="{{ route('pesanan.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">📋</span>
+                    Pesanan
+                </a>
+                @endcan
                 
             </aside>
 
             <!-- KONTEN -->
             <main class="main-content">
 
-                {{ $slot }}
+                {{-- Mendukung <x-app-layout> ($slot) dan @extends('layouts.app') (@section('content')) --}}
+                @isset($slot)
+                    {{ $slot }}
+                @else
+                    <div class="laundry-page">
+                        @yield('content')
+                    </div>
+                @endisset
 
             </main>
 
