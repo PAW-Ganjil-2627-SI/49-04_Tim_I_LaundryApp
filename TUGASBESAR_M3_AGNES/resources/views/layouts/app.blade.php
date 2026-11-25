@@ -84,6 +84,13 @@
                     <span class="sidebar-icon">📋</span>
                     Pesanan
                 </a>
+
+                @can('pelanggan.lihat')
+                <a href="{{ route('pelanggan.index') }}"
+                    class="sidebar-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">👥</span>
+                    Data Pelanggan
+                </a>
                 @endcan
                 
             </aside>
