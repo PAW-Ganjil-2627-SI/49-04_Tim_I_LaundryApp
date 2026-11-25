@@ -1,9 +1,13 @@
-@extends('layouts.app')
+<x-app-layout>
 
-@section('content')
-  <div class="error-page">
-    <h1>403</h1>
-    <p>Anda tidak memiliki hak akses untuk halaman atau aksi ini.</p>
-    <a class="link" href="{{ url('/') }}">Kembali ke beranda</a>
-  </div>
-@endsection
+    <div class="info-panel lt-error">
+        <div class="popup-icon">!</div>
+
+        <h2>403 - Akses Ditolak</h2>
+
+        <p>Anda tidak memiliki hak akses untuk halaman atau aksi ini.</p>
+
+        <a href="{{ url('/') }}" class="btn-primary lt-error-btn">Kembali ke beranda</a>
+    </div>
+
+</x-app-layout>

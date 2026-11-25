@@ -1,177 +1,49 @@
-/* CSS halaman Layanan & Pesanan - di-scope ke .laundry-page agar tidak bentrok dengan CSS TUBES */
-.laundry-page {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eff4ff;
-  --bg: #f4f6f9;
-  --card-bg: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --danger: #dc2626;
-  --danger-dark: #b91c1c;
+/* Pelengkap tampilan halaman Layanan & Pesanan.
+   Memakai kelas bawaan app.css TUBES (welcome-banner, info-panel, form-input,
+   btn-primary, table-container, popup-*). Di sini hanya kelas tambahan "lt-". */
+
+.lt-mb { margin-bottom: 20px; }
+
+.lt-flash { border-left: 5px solid var(--turquoise, #22B8A7); }
+
+.info-panel .lt-sub { margin-bottom: 20px; font-size: 13px; }
+
+.lt-panel-head { margin-bottom: 24px; }
+.lt-panel-head h2 { margin-bottom: 5px; }
+.lt-panel-head .lt-sub { margin-bottom: 0; }
+
+/* Form dua kolom */
+.lt-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
 }
-.laundry-page .container {
-  max-width: 900px;
-  margin: 0 auto;
+.lt-form-grid .lt-full { grid-column: 1 / -1; }
+.lt-form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lt-link-btn { display: inline-block; text-decoration: none; }
+
+/* Tabel: kolom ke-5 jangan dipusatkan (aturan itu khusus tabel Mesin) */
+table.lt-table th:nth-child(5),
+table.lt-table td:nth-child(5) { text-align: left !important; }
+.lt-empty { text-align: center; padding: 25px; }
+
+/* Badge tambahan di samping .status bawaan */
+.status.info     { background: #E8F1FF; color: #2865AC; }
+.status.baru     { background: #E8F1FF; color: #2865AC; }
+.status.diproses { background: #FFF1D6; color: #B7791F; }
+.status.selesai  { background: #DDF6E9; color: #218653; }
+.status.diambil  { background: #F0ECFF; color: #6B58B8; }
+
+/* Harga di kartu layanan */
+.module-card .lt-price { color: var(--navy, #263B59); font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.module-card .lt-price span { color: var(--muted, #8290A3); font-size: 12px; font-weight: 500; }
+
+/* Halaman 403 */
+.lt-error { text-align: center; padding: 48px 24px; }
+.lt-error h2 { font-size: 20px; }
+.lt-error p { margin-bottom: 22px; }
+.lt-error-btn { text-decoration: none; }
+
+@media (max-width: 700px) {
+    .lt-form-grid { grid-template-columns: 1fr; }
 }
-.laundry-page .container.wide { max-width: 1100px;
-}
-.laundry-page .hero { text-align: center; margin-bottom: 24px;
-}
-.laundry-page .hero h1 { margin: 0 0 6px;
-}
-.laundry-page .subtitle { margin: 0 0 8px; color: var(--muted);
-}
-.laundry-page .link { color: var(--primary); font-weight: 600; text-decoration: none;
-}
-.laundry-page .link:hover { text-decoration: underline;
-}
-.laundry-page .alert {
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  background: #dcfce7;
-  color: #166534;
-}
-.laundry-page .Jenis_Paket {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.laundry-page .Card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-.laundry-page .card {
-  position: relative;
-  background: var(--card-bg);
-  border: none;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
-}
-.laundry-page .badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: .75rem;
-  font-weight: 700;
-  padding: 3px 10px;
-}
-.laundry-page .price {
-  margin: 0 0 6px;
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--primary);
-}
-.laundry-page .price span { font-size: .9rem; font-weight: 500; color: var(--muted);
-}
-.laundry-page .time { margin: 0; color: var(--muted); font-size: .85rem;
-}
-.laundry-page .Pesan {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px 20px;
-  margin: 28px 0 53px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
-}
-.laundry-page .Pesan h3 { margin: 0 0 16px;
-}
-.laundry-page .Pesan label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: .9rem;
-  font-weight: 600;
-}
-.laundry-page .Pesan input,
-.laundry-page .Pesan select,
-.laundry-page .Pesan textarea {
-  width: 100%;
-  margin-bottom: 16px;
-  padding: 10px 12px;
-  font: inherit;
-  color: var(--text);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.laundry-page .Pesan input:focus,
-.laundry-page .Pesan select:focus,
-.laundry-page .Pesan textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
-}
-.laundry-page .btn {
-  display: inline-block;
-  width: 100%;
-  padding: 12px;
-  font: inherit;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  color: #fff;
-  background: var(--primary);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.laundry-page .btn:hover { background: var(--primary-dark);
-}
-.laundry-page .btn-sm { width: auto; padding: 6px 12px; font-size: .85rem;
-}
-.laundry-page .btn-danger { background: var(--danger);
-}
-.laundry-page .btn-danger:hover { background: var(--danger-dark);
-}
-.laundry-page .table-wrap {
-  overflow-x: auto;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-.laundry-page table { width: 100%; border-collapse: collapse; font-size: .9rem;
-}
-.laundry-page th,
-.laundry-page td {
-  padding: 12px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-.laundry-page th {
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: .8rem;
-  text-transform: uppercase;
-}
-.laundry-page tr:last-child td { border-bottom: none;
-}
-.laundry-page .aksi { display: flex; gap: 6px; white-space: nowrap;
-}
-.laundry-page .card-featured { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, .15);
-}
-.laundry-page .alert.error { background: #fee2e2; color: #991b1b;
-}
-.laundry-page .alert.error ul { margin: 0; padding-left: 18px;
-}
-.laundry-page .inline-form { display: inline; margin: 0;
-}
-.laundry-page .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: capitalize;
-}
-.laundry-page .badge-admin { background: #fee2e2; color: #991b1b;
-}
-.laundry-page .badge-petugas { background: #dbeafe; color: #1e40af;
-}
-.laundry-page .badge-pemilik { background: #dcfce7; color: #166534;
-}
-.laundry-page .error-page { text-align: center; margin-top: 60px;
-}
-.laundry-page .error-page h1 { font-size: 64px; margin: 0; color: var(--danger);
-}
-.laundry-page { color: var(--text); line-height: 1.5; }
