@@ -47,4 +47,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function izin(string $modul, string $aksi): bool
+    {
+        return in_array($aksi, config("rbac.modul.$modul.{$this->role}", []), true);
+    }
 }
