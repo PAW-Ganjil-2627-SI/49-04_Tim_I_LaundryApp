@@ -84,6 +84,7 @@
                     <span class="sidebar-icon">📋</span>
                     Pesanan
                 </a>
+                @endcan
 
                 @can('pelanggan.lihat')
                 <a href="{{ route('pelanggan.index') }}"
