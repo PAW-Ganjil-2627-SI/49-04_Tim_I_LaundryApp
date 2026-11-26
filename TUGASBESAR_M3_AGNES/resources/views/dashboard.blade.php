@@ -56,7 +56,7 @@
         </a>
 
         <!-- DATA PELANGGAN -->
-        <div class="module-card">
+        <a href="{{ route('pelanggan.index') }}" class="module-card module-link">
             <div class="module-icon icon-purple">👥</div>
 
             <h3>Data Pelanggan</h3>
@@ -65,7 +65,7 @@
                 Mengelola informasi pelanggan,
                 kontak, dan catatan khusus.
             </p>
-        </div>
+        </a>
 
         <!-- BAHAN PEMBERSIH -->
         <div class="module-card">
@@ -79,7 +79,7 @@
             </p>
         </div>
 
-    </div>
+        </div>
 
     <!-- INFORMASI -->
     <div class="info-panel">

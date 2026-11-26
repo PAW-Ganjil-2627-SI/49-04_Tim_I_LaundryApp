@@ -22,7 +22,7 @@ return [
         'layanan' => ['admin' => $admin, 'petugas' => $petugas, 'pemilik' => $pemilik],
         'pesanan' => ['admin' => $admin, 'petugas' => $petugas, 'pemilik' => $pemilik],
         'mesin'   => ['admin' => $admin, 'petugas' => $petugas, 'pemilik' => $pemilik],
-        // 'pelanggan' => [...],   // modul anggota lain
+        'pelanggan' => ['admin' => $admin, 'petugas' => $petugas, 'pemilik' => $pemilik],
         // 'bahan'     => [...],   // modul anggota lain
     ],
 ];

@@ -79,4 +79,5 @@ Route::middleware('auth')->group(function () {
 });
 
 // Route autentikasi
+require __DIR__.'/pelanggan.php';
 require __DIR__.'/auth.php';
