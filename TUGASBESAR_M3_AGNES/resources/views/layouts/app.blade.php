@@ -60,7 +60,19 @@
                     <span class="sidebar-icon">🏠</span>
                     Dashboard
                 </a>
-                
+
+                <a href="{{ route('mesin.index') }}"
+                   class="sidebar-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">🧺</span>
+                    Mesin & Peralatan
+                </a>
+
+                <a href="{{ route('stok.index') }}"
+                   class="sidebar-link {{ request()->routeIs('stok.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">🧴</span>
+                    Bahan Pembersih
+                </a>
+
             </aside>
 
             <!-- KONTEN -->

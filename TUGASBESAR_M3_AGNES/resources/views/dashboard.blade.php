@@ -56,7 +56,7 @@
         </div>
 
         <!-- BAHAN PEMBERSIH -->
-        <div class="module-card">
+        <a href="{{ route('stok.index') }}" class="module-card module-link">
             <div class="module-icon icon-orange">🧴</div>
 
             <h3>Bahan Pembersih</h3>
@@ -65,7 +65,7 @@
                 Mengelola persediaan deterjen,
                 pewangi, dan bahan pembersih.
             </p>
-        </div>
+        </a>
 
     </div>
 
