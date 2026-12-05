@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -16,12 +17,9 @@
 </head>
 
 <body>
-
     <div class="app-container">
 
-        <!-- NAVBAR -->
         <nav class="topbar">
-
             <div class="brand">
                 <div class="brand-icon">🧺</div>
                 <span>Sistem Operasional Laundry</span>
@@ -44,14 +42,11 @@
                     </button>
                 </form>
             </div>
-
         </nav>
 
         <div class="app-body">
 
-            <!-- SIDEBAR -->
             <aside class="sidebar">
-
                 <div class="sidebar-heading">
                     MENU UTAMA
                 </div>
@@ -63,7 +58,10 @@
                     Dashboard
                 </a>
 
+<<<<<<< HEAD
                 <!-- MESIN & PERALATAN -->
+=======
+>>>>>>> origin/fitur-layanan-tarif
                 @can('mesin.lihat')
                 <a href="{{ route('mesin.index') }}"
                    class="sidebar-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
@@ -72,14 +70,20 @@
                 </a>
                 @endcan
 
+<<<<<<< HEAD
                 <!-- BAHAN PEMBERSIH -->
+=======
+>>>>>>> origin/fitur-layanan-tarif
                 <a href="{{ route('stok.index') }}"
                    class="sidebar-link {{ request()->routeIs('stok.*') ? 'active' : '' }}">
                     <span class="sidebar-icon">🧴</span>
                     Bahan Pembersih
                 </a>
 
+<<<<<<< HEAD
                 <!-- LAYANAN & TARIF -->
+=======
+>>>>>>> origin/fitur-layanan-tarif
                 @can('layanan.lihat')
                 <a href="{{ route('layanan.index') }}"
                    class="sidebar-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
@@ -96,6 +100,7 @@
                     Pesanan
                 </a>
                 @endcan
+<<<<<<< HEAD
 
                 <!-- DATA PELANGGAN -->
                 @can('pelanggan.lihat')
@@ -106,12 +111,17 @@
                 </a>
                 @endcan
 
+=======
+>>>>>>> origin/fitur-layanan-tarif
             </aside>
 
-            <!-- KONTEN -->
             <main class="main-content">
+<<<<<<< HEAD
 
                 {{-- Mendukung <x-app-layout> dan @extends('layouts.app') --}}
+=======
+                {{-- Mendukung $slot dan @section('content') --}}
+>>>>>>> origin/fitur-layanan-tarif
                 @isset($slot)
                     {{ $slot }}
                 @else
@@ -119,12 +129,9 @@
                         @yield('content')
                     </div>
                 @endisset
-
             </main>
 
         </div>
-
     </div>
-
 </body>
 </html>
