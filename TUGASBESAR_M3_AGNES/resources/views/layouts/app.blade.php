@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -58,10 +57,7 @@
                     Dashboard
                 </a>
 
-<<<<<<< HEAD
                 <!-- MESIN & PERALATAN -->
-=======
->>>>>>> origin/fitur-layanan-tarif
                 @can('mesin.lihat')
                 <a href="{{ route('mesin.index') }}"
                    class="sidebar-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
@@ -70,68 +66,7 @@
                 </a>
                 @endcan
 
-<<<<<<< HEAD
                 <!-- BAHAN PEMBERSIH -->
-=======
->>>>>>> origin/fitur-layanan-tarif
                 <a href="{{ route('stok.index') }}"
                    class="sidebar-link {{ request()->routeIs('stok.*') ? 'active' : '' }}">
-                    <span class="sidebar-icon">🧴</span>
-                    Bahan Pembersih
-                </a>
-
-<<<<<<< HEAD
-                <!-- LAYANAN & TARIF -->
-=======
->>>>>>> origin/fitur-layanan-tarif
-                @can('layanan.lihat')
-                <a href="{{ route('layanan.index') }}"
-                   class="sidebar-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
-                    <span class="sidebar-icon">💰</span>
-                    Layanan & Tarif
-                </a>
-                @endcan
-
-                <!-- PESANAN -->
-                @can('pesanan.lihat')
-                <a href="{{ route('pesanan.index') }}"
-                   class="sidebar-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
-                    <span class="sidebar-icon">📋</span>
-                    Pesanan
-                </a>
-                @endcan
-<<<<<<< HEAD
-
-                <!-- DATA PELANGGAN -->
-                @can('pelanggan.lihat')
-                <a href="{{ route('pelanggan.index') }}"
-                   class="sidebar-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
-                    <span class="sidebar-icon">👥</span>
-                    Data Pelanggan
-                </a>
-                @endcan
-
-=======
->>>>>>> origin/fitur-layanan-tarif
-            </aside>
-
-            <main class="main-content">
-<<<<<<< HEAD
-
-                {{-- Mendukung <x-app-layout> dan @extends('layouts.app') --}}
-=======
-                {{-- Mendukung $slot dan @section('content') --}}
->>>>>>> origin/fitur-layanan-tarif
-                @isset($slot)
-                    {{ $slot }}
-                @else
-                    <div class="laundry-page">
-                        @yield('content')
-                    </div>
-                @endisset
-            </main>
-
-        </div>
-    </div>
-</body>
-</html>
+                    <span
