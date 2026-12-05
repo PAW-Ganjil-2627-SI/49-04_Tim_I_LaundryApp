@@ -9,8 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('mesin', function (Blueprint $table) {
-            $table->integer('id')->autoIncrement();
-            $table->primary('id');
+            $table->increments('id'); // sudah otomatis primary key + auto increment
             $table->string('nama', 100);
             $table->string('jenis', 50);
             $table->string('merek', 50);

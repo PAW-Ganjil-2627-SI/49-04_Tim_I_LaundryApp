@@ -1,9 +1,12 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StokLaundryController;
+use App\Http\Controllers\LayananController;
+use App\Http\Controllers\PesananController;
 use App\Models\Mesin;
 
 // Halaman utama
@@ -39,7 +42,7 @@ Route::get('/api/mesin', function () {
     return response()->json(['data' => Mesin::all()]);
 });
 
-// Bahan pembersih (stok): lihat, tambah, edit
+// Bahan pembersih (stok)
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     Route::get('/stok', [StokLaundryController::class, 'index'])->name('stok.index');
     Route::get('/stok/tambah', [StokLaundryController::class, 'create'])->name('stok.create');
@@ -59,6 +62,34 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// Layanan & Pesanan
+Route::middleware('auth')->group(function () {
+    Route::controller(LayananController::class)
+        ->prefix('layanan')
+        ->name('layanan.')
+        ->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('can:layanan.lihat');
+            Route::post('/', 'store')->name('store')->middleware('can:layanan.tambah');
+            Route::get('/{layanan}/edit', 'edit')->name('edit')->middleware('can:layanan.edit');
+            Route::put('/{layanan}', 'update')->name('update')->middleware('can:layanan.edit');
+            Route::delete('/{layanan}', 'destroy')->name('destroy')->middleware('can:layanan.hapus');
+        });
+
+    Route::controller(PesananController::class)
+        ->prefix('pesanan')
+        ->name('pesanan.')
+        ->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('can:pesanan.lihat');
+            Route::post('/', 'store')->name('store')->middleware('can:pesanan.tambah');
+            Route::get('/{pesanan}/edit', 'edit')->name('edit')->middleware('can:pesanan.edit');
+            Route::put('/{pesanan}', 'update')->name('update')->middleware('can:pesanan.edit');
+            Route::delete('/{pesanan}', 'destroy')->name('destroy')->middleware('can:pesanan.hapus');
+        });
+});
+
+// Route pelanggan
+require __DIR__.'/pelanggan.php';
 
 // Route autentikasi
 require __DIR__.'/auth.php';

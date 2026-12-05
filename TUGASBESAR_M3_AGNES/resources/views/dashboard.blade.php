@@ -20,7 +20,7 @@
     <div class="stats-grid">
 
         <!-- LAYANAN & TARIF -->
-        <div class="module-card">
+        <a href="{{ route('layanan.index') }}" class="module-card module-link">
             <div class="module-icon icon-blue">💰</div>
 
             <h3>Layanan & Tarif</h3>
@@ -29,7 +29,19 @@
                 Mengelola paket layanan, jenis laundry,
                 dan harga setiap layanan.
             </p>
-        </div>
+        </a>
+
+        <!-- PESANAN -->
+        <a href="{{ route('pesanan.index') }}" class="module-card module-link">
+            <div class="module-icon icon-orange">📋</div>
+
+            <h3>Pesanan</h3>
+
+            <p>
+                Mencatat pesanan pelanggan dan memantau
+                status pengerjaan laundry.
+            </p>
+        </a>
 
         <!-- MESIN & PERALATAN -->
         <a href="{{ route('mesin.index') }}" class="module-card module-link">
@@ -44,7 +56,7 @@
         </a>
 
         <!-- DATA PELANGGAN -->
-        <div class="module-card">
+        <a href="{{ route('pelanggan.index') }}" class="module-card module-link">
             <div class="module-icon icon-purple">👥</div>
 
             <h3>Data Pelanggan</h3>
@@ -53,7 +65,7 @@
                 Mengelola informasi pelanggan,
                 kontak, dan catatan khusus.
             </p>
-        </div>
+        </a>
 
         <!-- BAHAN PEMBERSIH -->
         <a href="{{ route('stok.index') }}" class="module-card module-link">
@@ -67,7 +79,7 @@
             </p>
         </a>
 
-    </div>
+        </div>
 
     <!-- INFORMASI -->
     <div class="info-panel">
