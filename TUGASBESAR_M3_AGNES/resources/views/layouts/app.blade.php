@@ -16,12 +16,10 @@
 </head>
 
 <body>
-
     <div class="app-container">
 
         <!-- NAVBAR -->
         <nav class="topbar">
-
             <div class="brand">
                 <div class="brand-icon">🧺</div>
                 <span>Sistem Operasional Laundry</span>
@@ -44,7 +42,6 @@
                     </button>
                 </form>
             </div>
-
         </nav>
 
         <div class="app-body">
@@ -56,12 +53,14 @@
                     MENU UTAMA
                 </div>
 
+                <!-- DASHBOARD -->
                 <a href="{{ route('dashboard') }}"
                    class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <span class="sidebar-icon">🏠</span>
                     Dashboard
                 </a>
 
+                <!-- MESIN & PERALATAN -->
                 @can('mesin.lihat')
                 <a href="{{ route('mesin.index') }}"
                    class="sidebar-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
@@ -70,6 +69,14 @@
                 </a>
                 @endcan
 
+                <!-- BAHAN PEMBERSIH -->
+                <a href="{{ route('stok.index') }}"
+                   class="sidebar-link {{ request()->routeIs('stok.*') ? 'active' : '' }}">
+                    <span class="sidebar-icon">🧴</span>
+                    Bahan Pembersih
+                </a>
+
+                <!-- LAYANAN & TARIF -->
                 @can('layanan.lihat')
                 <a href="{{ route('layanan.index') }}"
                    class="sidebar-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
@@ -78,6 +85,7 @@
                 </a>
                 @endcan
 
+                <!-- PESANAN -->
                 @can('pesanan.lihat')
                 <a href="{{ route('pesanan.index') }}"
                    class="sidebar-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
@@ -86,20 +94,20 @@
                 </a>
                 @endcan
 
+                <!-- DATA PELANGGAN -->
                 @can('pelanggan.lihat')
                 <a href="{{ route('pelanggan.index') }}"
-                    class="sidebar-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                   class="sidebar-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
                     <span class="sidebar-icon">👥</span>
                     Data Pelanggan
                 </a>
                 @endcan
-                
+
             </aside>
 
             <!-- KONTEN -->
             <main class="main-content">
 
-                {{-- Mendukung <x-app-layout> ($slot) dan @extends('layouts.app') (@section('content')) --}}
                 @isset($slot)
                     {{ $slot }}
                 @else
@@ -111,8 +119,6 @@
             </main>
 
         </div>
-
     </div>
-
 </body>
 </html>
