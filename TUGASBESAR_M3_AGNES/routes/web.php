@@ -91,3 +91,10 @@ require __DIR__.'/pelanggan.php';
 
 // AUTENTIKASI
 require __DIR__.'/auth.php';
+Route::get('/api/status', function () {
+    return response()->json([
+        'status' => 'success',
+        'aplikasi' => 'Sistem Operasional Laundry',
+        'framework' => 'Laravel'
+    ]);
+});
