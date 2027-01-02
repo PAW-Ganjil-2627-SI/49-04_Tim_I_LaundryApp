@@ -26,7 +26,7 @@ class MesinSeeder extends Seeder
             ],
             [
                 'nama' => 'Mesin Pengering 1',
-                'jenis' => 'Pengering',
+                'jenis' => 'Mesin Pengering',
                 'merek' => 'Electrolux',
                 'kapasitas' => 10,
                 'status' => 'Operasional',
